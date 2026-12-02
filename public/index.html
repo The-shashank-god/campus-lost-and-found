@@ -1,0 +1,326 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Report, search, and reclaim belongings across campus.">
+  <title>Foundry — Campus Lost & Found</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">f.</span>
+      <span>foundry<span class="brand-dot">/ campus</span></span>
+    </a>
+
+    <nav>
+      <a href="#browse">Browse items</a>
+      <a href="#how">How it works</a>
+    </nav>
+
+    <div class="nav-actions" id="nav-actions">
+      <button class="button button-quiet" data-open-auth="login">Log in</button>
+      <button class="button button-dark" data-open-auth="register">
+        Join the portal <span>↗</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          YOUR CAMPUS, A LITTLE MORE CONNECTED
+        </div>
+
+        <h1>Lost something?<br><em>Let’s bring it home.</em></h1>
+
+        <p class="hero-lede">
+          A good campus looks out for its own. Find a missing essential,
+          return something you found, and get on with your day.
+        </p>
+
+        <div class="hero-actions">
+          <button class="button button-dark button-large" data-open-report="lost">
+            I lost something <span>↗</span>
+          </button>
+          <button class="button button-outline button-large" data-open-report="found">
+            I found something <span>＋</span>
+          </button>
+        </div>
+
+        <div class="hero-social">
+          <div class="avatar-stack">
+            <i>J</i><i>M</i><i>A</i><i>+</i>
+          </div>
+          <span>A little help goes a long way.</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration of a campus student returning a lost book">
+        <div class="art-sun"></div>
+        <div class="art-stamp">
+          GOOD<br>THINGS<br>FIND THEIR<br>WAY BACK
+          <span>✳</span>
+        </div>
+
+        <div class="art-building">
+          <div class="building-roof"></div>
+          <div class="building-body"><div></div><div></div><div></div></div>
+          <div class="building-steps"></div>
+        </div>
+
+        <div class="art-tree tree-left"><b></b><i></i></div>
+        <div class="art-tree tree-right"><b></b><i></i></div>
+
+        <div class="art-person">
+          <div class="person-head"></div>
+          <div class="person-body"></div>
+          <div class="person-leg leg-one"></div>
+          <div class="person-leg leg-two"></div>
+          <div class="person-arm"></div>
+        </div>
+
+        <div class="art-book">✦</div>
+        <div class="art-note">A little kindness<br>changes everything.</div>
+      </div>
+    </section>
+
+    <section class="ticker">
+      <span>GOOD THINGS GET FOUND</span><i>✳</i>
+      <span>GOOD THINGS GET FOUND</span><i>✳</i>
+      <span>GOOD THINGS GET FOUND</span><i>✳</i>
+      <span>GOOD THINGS GET FOUND</span>
+    </section>
+
+    <section class="browse-section" id="browse">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">THE COMMUNITY BOARD</div>
+          <h2>Recently <em>reported</em></h2>
+          <p class="section-sub">Fresh finds and hopeful searches from around campus.</p>
+        </div>
+
+        <div class="item-count">
+          <b id="item-count">—</b>
+          <span>listings<br>on the board</span>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="search-input" type="search"
+            placeholder="Try “blue water bottle”" aria-label="Search items">
+          <kbd>↵</kbd>
+        </label>
+
+        <select id="type-filter" aria-label="Listing type">
+          <option value="">All listings</option>
+          <option value="lost">Lost items</option>
+          <option value="found">Found items</option>
+        </select>
+
+        <select id="category-filter" aria-label="Category">
+          <option value="">All categories</option>
+        </select>
+
+        <select id="location-filter" aria-label="Location">
+          <option value="">All locations</option>
+        </select>
+
+        <select id="sort-filter" aria-label="Sort order">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+
+      <div class="item-grid" id="item-grid">
+        <div class="loading-state">Looking around campus…</div>
+      </div>
+
+      <div class="browse-footer">
+        <span id="result-summary">Showing the latest listings</span>
+        <button class="button button-outline" id="load-more" hidden>
+          Show more <span>↓</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how">
+      <div class="steps-intro">
+        <div class="eyebrow">SMALL STEPS. HAPPY ENDINGS.</div>
+        <h2>It starts with<br><em>showing up.</em></h2>
+        <p>One post could be the first step in somebody's much better afternoon.</p>
+        <button class="text-link" data-open-report="lost">
+          Put the word out <span>↗</span>
+        </button>
+      </div>
+
+      <div class="steps-list">
+        <article>
+          <span class="step-no">01</span>
+          <div>
+            <h3>Put the word out</h3>
+            <p>Share a few details. A name, a place, a time. Your campus is listening.</p>
+          </div>
+          <span class="step-icon">↗</span>
+        </article>
+
+        <article>
+          <span class="step-no">02</span>
+          <div>
+            <h3>Keep an eye out</h3>
+            <p>Browse what others have found. Filter by the places you’ve been.</p>
+          </div>
+          <span class="step-icon">⌕</span>
+        </article>
+
+        <article>
+          <span class="step-no">03</span>
+          <div>
+            <h3>Make someone’s day</h3>
+            <p>Submit a claim or message the owner. The rest is a happy reunion.</p>
+          </div>
+          <span class="step-icon">✳</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <span class="cta-spark">✳</span>
+      <div class="eyebrow">IT TAKES A CAMPUS</div>
+      <h2>Someone out there is<br>hoping <em>you’ll help.</em></h2>
+      <button class="button button-light button-large" data-open-auth="register">
+        Join the community <span>↗</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home">
+      <span class="brand-mark">f.</span>
+      <span>foundry<span class="brand-dot">/ campus</span></span>
+    </a>
+    <span>Made for the things that matter.</span>
+    <span>© 2026 Foundry Campus</span>
+  </footer>
+
+  <dialog id="auth-dialog" class="modal">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="eyebrow" id="auth-eyebrow">WELCOME BACK</div>
+    <h2 id="auth-title">Come on in.</h2>
+    <p id="auth-description">Your campus community is waiting.</p>
+
+    <form id="auth-form">
+      <label id="name-field" hidden>
+        Your name
+        <input name="name" maxlength="80" autocomplete="name">
+      </label>
+
+      <label>
+        Email address
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" minlength="8"
+          autocomplete="current-password" required>
+      </label>
+
+      <button class="button button-dark button-wide" id="auth-submit" type="submit">
+        Log in <span>↗</span>
+      </button>
+    </form>
+
+    <p class="form-switch" id="auth-switch"></p>
+  </dialog>
+
+  <dialog id="report-dialog" class="modal modal-wide">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="eyebrow">HELP THE RIGHT THING FIND ITS WAY</div>
+    <h2 id="report-title">Report an item</h2>
+    <p>Share the details you remember. You can update your listing later.</p>
+
+    <form id="report-form" class="form-grid">
+      <label>
+        Item name
+        <input name="name" required maxlength="100" placeholder="e.g. Navy blue water bottle">
+      </label>
+
+      <label>
+        Category
+        <select name="category" id="report-category" required></select>
+      </label>
+
+      <label>
+        Where?
+        <select name="location" id="report-location" required></select>
+      </label>
+
+      <label>
+        When?
+        <input name="date" type="date" required>
+      </label>
+
+      <label class="span-two">
+        A few more details
+        <textarea name="description" rows="3" required maxlength="1200"
+          placeholder="Color, brand, distinctive details…"></textarea>
+      </label>
+
+      <label class="span-two">
+        Photo URL <span class="optional">(optional)</span>
+        <input name="imageUrl" type="url" placeholder="https://…">
+      </label>
+
+      <input name="type" type="hidden" value="lost">
+
+      <button class="button button-dark span-two" type="submit">
+        Post to the board <span>↗</span>
+      </button>
+
+      <div class="form-message span-two" id="report-message" role="status"></div>
+    </form>
+  </dialog>
+
+  <dialog id="claim-dialog" class="modal">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="eyebrow">A GOOD SIGN</div>
+    <h2>That might be yours.</h2>
+    <p id="claim-item-name"></p>
+
+    <form id="claim-form">
+      <label>
+        How can you identify or return this item?
+        <textarea name="message" rows="4" required maxlength="1000"
+          placeholder="Share a detail only the owner would know…"></textarea>
+      </label>
+
+      <button class="button button-dark button-wide" type="submit">
+        Send claim <span>↗</span>
+      </button>
+
+      <div class="form-message" id="claim-message" role="status"></div>
+      <input name="itemId" type="hidden">
+    </form>
+  </dialog>
+
+  <dialog id="dashboard-dialog" class="modal modal-wide">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="eyebrow">YOUR CORNER OF CAMPUS</div>
+    <h2>Your dashboard</h2>
+    <div id="dashboard-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
